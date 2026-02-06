@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a hacker-themed dark messaging website where users can message anyone by username, with ultra-simple username-only signup/login, rounded UI, and chat support for photo and voice messages.",
+  "architectural_notes": [
+    "Authentication model requested: username-only account creation and username/user-id-only login (no password)."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Dark hacker background pattern with subtle grid/noise and neon accents (hacker-bg.dim_1920x1080.png)\n- Minimal rounded app logo mark in neon-green on dark (logo-mark.dim_512x512.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-ultra-simple-account-creation-and-login-using-only-a-user-provided-username-no-passwords-on-signup-create-the-account-if-the-username-is-available-on-login-allow-users-to-enter-their-username-to-start-a-session",
+      "title": "Implement ultra-simple account creation and login using only a user-provided username (no passwords). On signup, create the account if the username is available; on login, allow users to enter their username to start a session.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-username-based-direct-messaging-allow-a-logged-in-user-to-start-or-open-a-conversation-by-entering-another-user-s-username-then-send-and-view-messages-within-that-conversation",
+      "title": "Implement username-based direct messaging: allow a logged-in user to start or open a conversation by entering another user's username, then send and view messages within that conversation.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-support-sending-text-messages-in-chats-and-persist-them-in-the-motoko-canister-so-they-are-available-after-refresh-and-re-login",
+      "title": "Support sending text messages in chats and persist them in the Motoko canister so they are available after refresh and re-login.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-photo-message-support-in-chat-users-can-select-an-image-file-upload-it-and-render-it-inline-in-the-conversation-thread",
+      "title": "Add photo message support in chat: users can select an image file, upload it, and render it inline in the conversation thread.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-voice-message-support-in-chat-users-can-record-audio-in-the-browser-or-upload-an-audio-file-send-it-as-a-message-and-play-it-back-in-the-conversation-thread",
+      "title": "Add voice message support in chat: users can record audio in the browser (or upload an audio file), send it as a message, and play it back in the conversation thread.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-cohesive-hacker-themed-dark-ui-with-a-consistently-super-rounded-component-style-across-the-app-inputs-buttons-cards-modals-message-bubbles-use-english-for-all-user-facing-text",
+      "title": "Create a cohesive hacker-themed dark UI with a consistently super-rounded component style across the app (inputs, buttons, cards, modals, message bubbles). Use English for all user-facing text.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Username-based direct messaging: text anyone by entering their username",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Hacker-themed dark UI with super-rounded design elements",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Ultra-simple account creation: enter username only to create account",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Ultra-simple login: enter user ID/username only to log in",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Chat inbox supports sending photos",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Chat inbox supports sending voice messages",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Add basic safety and integrity rules on the backend: validate usernames, prevent duplicate usernames, and ensure only the logged-in user can send messages as themselves.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Hacker-themed dark messaging web app with username-only signup/login and photo/voice messages",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

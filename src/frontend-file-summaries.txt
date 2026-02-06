@@ -1,0 +1,20 @@
+{
+  "frontend/src/App.tsx": "Main app component that handles authentication flow, profile setup, and navigation between auth, inbox, and chat screens based on user state.",
+  "frontend/src/features/auth/AuthScreen.tsx": "Authentication screen with username-only signup/login flow using Internet Identity, including profile creation dialog and error handling.",
+  "frontend/src/features/auth/queries.ts": "React Query hooks for authentication operations including profile management and user lookup by username, importing Principal from @dfinity/principal.",
+  "frontend/src/features/auth/useAuthSession.ts": "Custom hook managing local session state including current chat conversation stored in localStorage, without Principal import.",
+  "frontend/src/features/inbox/InboxScreen.tsx": "Inbox screen displaying conversation list with new chat button, logout functionality, and navigation to individual chats.",
+  "frontend/src/features/inbox/NewChatDialog.tsx": "Dialog component for starting new conversations by entering recipient username with validation and error handling.",
+  "frontend/src/features/inbox/useConversationIndex.ts": "Custom hook managing localStorage-backed conversation index for tracking user's active conversations.",
+  "frontend/src/features/chat/ChatScreen.tsx": "Chat screen displaying conversation header, message list, and composer with real-time message polling.",
+  "frontend/src/features/chat/queries.ts": "React Query hooks for chat operations including fetching conversations and sending messages with automatic refetching, importing Principal from @dfinity/principal.",
+  "frontend/src/features/chat/MessageList.tsx": "Scrollable message list component that renders messages chronologically and auto-scrolls to newest messages.",
+  "frontend/src/features/chat/MessageBubble.tsx": "Message bubble component rendering text, photo, and voice messages with sender-based styling and media playback.",
+  "frontend/src/features/chat/MessageComposer.tsx": "Message input area with text input, send button, and media attachment controls (photo and voice), importing Principal from @dfinity/principal.",
+  "frontend/src/features/chat/PhotoAttachButton.tsx": "Button component for selecting and uploading photo messages with file validation and size limits, importing Principal from @dfinity/principal.",
+  "frontend/src/features/chat/VoiceMessageControl.tsx": "Voice recording control with start/stop functionality and audio message sending capability, importing Principal from @dfinity/principal.",
+  "frontend/src/features/chat/useAudioRecorder.ts": "Custom hook managing browser MediaRecorder API for recording voice messages with permission handling.",
+  "frontend/src/features/chat/media.ts": "Utility functions for media file validation, conversion between File/Blob/Uint8Array, and creating blob URLs for display, creating a new ArrayBuffer and copying data to ensure proper typing for Blob constructor.",
+  "frontend/src/index.css": "Global styles with hacker-themed dark color palette using OKLCH colors, neon green primary accent, and super-rounded border radius (1.5rem).",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended border radius utilities for super-rounded UI and neon shadow effects."
+}

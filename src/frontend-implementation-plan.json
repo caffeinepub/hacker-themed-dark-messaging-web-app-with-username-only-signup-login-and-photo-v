@@ -1,0 +1,224 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Hacker-themed dark messaging web app (username-only UX) with photo/voice messages",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement username-only signup/login UX backed by authenticated principal profile, with persistent session and logout",
+      "acceptanceCriteria": [
+        "User can sign up by entering only a username.",
+        "If username already exists, signup is blocked with a clear error message in English.",
+        "User can log in by entering only their username.",
+        "Logged-in state persists across page refresh (e.g., via local storage) until the user logs out.",
+        "Logout clears the local session and returns the user to the login screen."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the root app shell that gates all app data behind authentication+profile presence, manages high-level navigation (auth screen → inbox → chat), and wires logout to clear app-local session state (and clear React Query cache). Use the selected authorization component patterns for identity-based access (via existing hooks) and profile setup flow. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/auth/AuthScreen.tsx",
+          "operation": "create",
+          "description": "Implement the username-only login/signup screen: user enters a username, app performs principal authentication (via existing identity hook) as needed, then checks/creates the caller UserProfile (username). Show English errors for taken usernames and other failures, and include an explicit Logout action. Use shadcn-ui components (e.g., Button/Input/Card/Dialog) to ensure consistent super-rounded UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/auth/useAuthSession.ts",
+          "operation": "create",
+          "description": "Add a small session helper hook for frontend-only state: store/retrieve the last entered username and last opened chat in localStorage, provide helpers to clear on logout, and expose derived booleans for 'hasLocalSession'. (Do not modify immutable identity/actor hooks; compose them.)"
+        },
+        {
+          "path": "frontend/src/features/auth/queries.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for auth/profile operations using the existing actor hook: getCallerUserProfile, saveCallerUserProfile, getUserByUsername, and getCallerUserRole if needed for gating. Handle authorization traps as user-friendly English errors. Use the selected authorization component guidance for avoiding profile-setup modal flash. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/auth/AccessDeniedScreen.tsx",
+          "operation": "create",
+          "description": "Add an access-denied/error fallback screen for authorization failures (e.g., traps) with English messaging and a logout button. Use shadcn-ui components for consistent styling. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement username-based 1:1 direct messaging UI with new chat, inbox list, and conversation view",
+      "acceptanceCriteria": [
+        "User can open a \"New chat\" action, enter a recipient username, and create/open a conversation.",
+        "If recipient username does not exist, show an English error message and do not create a conversation.",
+        "Conversation view shows messages in chronological order with sender attribution (me vs. other).",
+        "App provides an inbox/conversation list showing existing conversations for the logged-in user."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/inbox/InboxScreen.tsx",
+          "operation": "create",
+          "description": "Create an inbox screen showing a conversation list for the logged-in user and a prominent \"New chat\" action. Since only direct conversation fetch is available, maintain a local conversation index (keyed by current user) and show it as the inbox list; selecting an entry opens that chat. Use shadcn-ui components for list items, cards, and dialogs. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/inbox/NewChatDialog.tsx",
+          "operation": "create",
+          "description": "Implement a \"New chat\" dialog: input recipient username, validate non-empty, resolve via backend lookup (getUserByUsername), show English error if not found, then add to local conversation index and navigate to chat. Use shadcn-ui Dialog/Input/Button. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/inbox/useConversationIndex.ts",
+          "operation": "create",
+          "description": "Implement localStorage-backed conversation index utilities (add/remove/list conversation partner principals/usernames for the current user) to power the inbox list without requiring additional backend capabilities."
+        },
+        {
+          "path": "frontend/src/features/chat/ChatScreen.tsx",
+          "operation": "create",
+          "description": "Create the conversation view for a selected recipient: header with recipient username (via getUserProfile), message list (chronological), and composer area. Wire sender attribution (me vs other) based on current identity principal comparison. Use shadcn-ui components for message container/cards and empty/loading/error states. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire inbox + chat navigation: after successful auth/profile, show InboxScreen; selecting/creating a chat opens ChatScreen. Ensure logged-out users always see AuthScreen and cannot access inbox/chat UI. Use authorization component best practices for gating data access. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Support sending text messages and refetching persisted messages via polling using React Query",
+      "acceptanceCriteria": [
+        "User can send a text message and see it appear in the thread.",
+        "Reloading the page shows previously sent/received messages.",
+        "Messages are stored on the backend and returned via query methods for rendering."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/chat/queries.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for chat: fetch conversation (getConversation) with polling/refetch intervals (no websockets), and sendMessage mutation for text. On send success, invalidate/refetch the conversation query to show persisted data. Handle backend errors as English messages."
+        },
+        {
+          "path": "frontend/src/features/chat/MessageList.tsx",
+          "operation": "create",
+          "description": "Implement a message list renderer that sorts by timestamp, displays sender attribution (me vs other), and supports rendering different content types (text/photo/voice) via a shared message bubble component. Use shadcn-ui primitives as appropriate for consistent rounded styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/chat/TextComposer.tsx",
+          "operation": "create",
+          "description": "Implement the text composer UI: rounded input, send button, enter-to-send (optional), disable while sending, and show English validation (e.g., empty message). Use shadcn-ui Input/Button. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/chat/ChatScreen.tsx",
+          "operation": "modify",
+          "description": "Wire MessageList + TextComposer to the chat queries: show loading, empty-thread state, and error state in English; refetch on interval for incoming messages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add photo message sending with client-side validation, max size enforcement, and inline rendering",
+      "acceptanceCriteria": [
+        "Chat composer includes a photo/image attach option.",
+        "Supported image types are validated on the client (reject unsupported files with an English error).",
+        "Uploaded images are stored and retrievable from the backend and rendered inline in the message list.",
+        "App enforces a maximum upload size and shows an English error when exceeded."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/chat/media.ts",
+          "operation": "create",
+          "description": "Add client-side media helpers: validate supported image MIME types, enforce a max upload size constant, and convert File/Blob to Uint8Array for sending to the backend. Provide utilities to convert received Uint8Array to Blob/ObjectURL for inline rendering."
+        },
+        {
+          "path": "frontend/src/features/chat/PhotoAttachButton.tsx",
+          "operation": "create",
+          "description": "Implement a photo attach control in the composer (file input trigger) that validates type/size and sends a photo message via sendMessage with {__kind__: 'photo'}. Show English errors inline. Use shadcn-ui Button (and optional Tooltip/Popover if available) with super-rounded styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/chat/MessageBubble.tsx",
+          "operation": "create",
+          "description": "Implement a unified message bubble component that renders text and, for photo messages, creates an object URL from bytes and renders an inline image with rounded corners; includes sender styling differences (me vs other). Use shadcn-ui Card or similar for consistent rounded visuals. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/chat/MessageList.tsx",
+          "operation": "modify",
+          "description": "Use MessageBubble and ensure photo messages render inline and are released/cleaned up (revoke object URLs) to avoid leaks."
+        },
+        {
+          "path": "frontend/src/features/chat/ChatScreen.tsx",
+          "operation": "modify",
+          "description": "Wire the PhotoAttachButton into the composer area alongside text and voice controls; ensure disabled states while sending and clear English error presentation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add voice message recording/upload, validation, size enforcement, and playback UI in thread",
+      "acceptanceCriteria": [
+        "Chat composer includes a voice message option that allows recording from the microphone (with browser permission) and sending the recording.",
+        "Voice messages appear in the thread with an audio player UI to play/pause.",
+        "Audio uploads are validated (reject unsupported files with an English error).",
+        "App enforces a maximum audio upload size and shows an English error when exceeded."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/chat/useAudioRecorder.ts",
+          "operation": "create",
+          "description": "Implement a browser MediaRecorder-based hook to request microphone permission, start/stop recording, collect chunks into a Blob, and expose recording state/errors in English. Include fallback to file upload if recording is unsupported."
+        },
+        {
+          "path": "frontend/src/features/chat/VoiceMessageControl.tsx",
+          "operation": "create",
+          "description": "Add a voice message control in the composer: record/stop/send UI (and optional upload audio file). Validate supported audio MIME types and max size, convert to Uint8Array, and send via sendMessage with {__kind__: 'voice'}. Use shadcn-ui Button and consistent rounded styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/chat/media.ts",
+          "operation": "modify",
+          "description": "Extend media helpers to validate audio MIME types, enforce max audio size, and create playable object URLs from received voice bytes."
+        },
+        {
+          "path": "frontend/src/features/chat/MessageBubble.tsx",
+          "operation": "modify",
+          "description": "Render voice messages with an audio player UI (play/pause/seek via native audio controls) using an object URL created from bytes; keep styling consistent with message bubbles."
+        },
+        {
+          "path": "frontend/src/features/chat/ChatScreen.tsx",
+          "operation": "modify",
+          "description": "Wire VoiceMessageControl into the composer; ensure permission errors and unsupported-browser states are shown in English."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply cohesive hacker-themed dark UI with super-rounded components, generated background/logo assets, and clear loading/empty/error states",
+      "acceptanceCriteria": [
+        "All primary UI elements (buttons, inputs, cards, chat bubbles) use noticeably large border radii consistently.",
+        "App uses a dark theme throughout with a coherent \"hacker\" aesthetic (e.g., terminal-like typography choices, subtle grid/noise accents, neon highlights) without switching to light backgrounds.",
+        "All visible labels, errors, and helper text are in English.",
+        "UI includes clear states for loading, empty inbox, and errors."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles for a dark hacker aesthetic: set dark mode defaults, define CSS variables (including a large global --radius), and apply background styling that uses the generated asset frontend/public/assets/generated/hacker-bg.dim_1920x1080.png. Keep all user-facing text handled in components in English."
+        },
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create a reusable layout wrapper that applies the hacker-themed background, a rounded header bar with the generated logo at frontend/public/assets/generated/logo-mark.dim_512x512.png, and consistent padding/max-width. Use shadcn-ui components where appropriate (e.g., Card) for consistent super-rounded containers. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap authenticated screens with AppLayout and ensure all routes/views provide loading, empty, and error states in English (auth, inbox, chat)."
+        },
+        {
+          "path": "frontend/public/assets/generated/hacker-bg.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated dark hacker background pattern asset at this exact path and wire it into the UI (see frontend/src/index.css)."
+        },
+        {
+          "path": "frontend/public/assets/generated/logo-mark.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated minimal rounded neon-green logo mark asset at this exact path and wire it into the UI (see frontend/src/components/AppLayout.tsx)."
+        }
+      ]
+    }
+  ]
+}

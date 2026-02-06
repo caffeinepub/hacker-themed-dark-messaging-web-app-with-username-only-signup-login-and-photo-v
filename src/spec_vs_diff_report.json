@@ -1,0 +1,124 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-06T15:50:32.866Z",
+  "summary": "Diff adds a Motoko backend with user profiles and messaging (text/photo/voice blobs) plus a dark hacker-themed React UI with inbox/chat screens, polling for messages, image upload, and in-browser audio recording. However, it does not implement username-only authentication (it relies on Internet Identity), the conversation list is stored client-side rather than derived from backend data, and several constraints/ACs are either missing or likely violated (immutable frontend hooks edited/added, backend uses additional authorization modules).",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Ultra-simple account creation and login using only a user-provided username (no passwords), with session persistence via local storage and logout returning to login screen.",
+      "reason": "Frontend authentication flow uses Internet Identity login/clear rather than username-only login; username is treated as a profile created after II auth. Local persistence shown is for current chat/conversation index, not a username-only session. Logout clears Internet Identity, not a username-only session.",
+      "evidence": [
+        "frontend/src/features/auth/AuthScreen.tsx",
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts (truncated)",
+        "frontend/src/features/auth/useAuthSession.ts"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Inbox/conversation list showing existing conversations for the logged-in user (persisted/returned from backend).",
+      "reason": "Conversation list is maintained in localStorage via useConversationIndex and updated when starting a new chat; no evidence of backend query/method to list conversations for the user.",
+      "evidence": [
+        "frontend/src/features/inbox/useConversationIndex.ts",
+        "frontend/src/features/inbox/InboxScreen.tsx (truncated)",
+        "frontend/src/features/inbox/NewChatDialog.tsx",
+        "backend/main.mo (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Uploaded images are stored and retrievable from the backend and rendered inline in the message list.",
+      "reason": "Frontend sends photo bytes and renders them, but the backend implementation for storing/retrieving photo messages is truncated; cannot confirm persistence/retrieval behavior from diff summary.",
+      "evidence": [
+        "frontend/src/features/chat/PhotoAttachButton.tsx",
+        "frontend/src/features/chat/MessageBubble.tsx",
+        "backend/main.mo (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Audio uploads are validated (reject unsupported files with an English error) and app enforces a maximum audio upload size with an English error when exceeded.",
+      "reason": "validateAudioFile/MAX_AUDIO_SIZE exist, but VoiceMessageControl does not call validateAudioFile nor checks size/type before sending recorded audio bytes; no UI for uploading an audio file either (only recording).",
+      "evidence": [
+        "frontend/src/features/chat/media.ts",
+        "frontend/src/features/chat/VoiceMessageControl.tsx",
+        "frontend/src/features/chat/useAudioRecorder.ts"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Backend enforces unique usernames with clearly defined case-insensitive or consistent behavior; rejects invalid usernames with allowed charset/length; returns clear error variants/messages consumable by frontend.",
+      "reason": "Backend checks duplicate usernames by exact Text key (no shown normalization), and validateUsername implementation/error variants are not visible due to truncation. Backend uses Runtime.trap with string messages (not clear error variants).",
+      "evidence": [
+        "backend/main.mo (truncated)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity authentication flow (login/clear) used as the primary authentication mechanism.",
+      "reason": "BuildRequest explicitly requires username-only signup/login and disallows third-party authentication providers; this implementation requires II auth before username profile creation.",
+      "evidence": [
+        "frontend/src/features/auth/AuthScreen.tsx",
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts (truncated)"
+      ]
+    },
+    {
+      "description": "Access control/admin-token initialization and authorization mixins in backend and actor creation.",
+      "reason": "Not requested by any REQ; introduces authorization modules and a secret admin token parameter.",
+      "evidence": [
+        "backend/main.mo (truncated)",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/utils/urlParams (referenced)"
+      ]
+    },
+    {
+      "description": "Online presence indicator ('Online') in chat header.",
+      "reason": "Online presence is listed as a non-goal; even if static, it represents a presence UI element not requested.",
+      "evidence": [
+        "frontend/src/features/chat/ChatScreen.tsx"
+      ]
+    },
+    {
+      "description": "Edits/additions under paths marked immutable (useInternetIdentity.ts, useActor.ts).",
+      "reason": "BuildRequest constraint says not to edit these immutable frontend files; diff shows these files present as added/changed content in the patch set.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts (truncated)",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    }
+  ],
+  "confidence": 0.68,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/features/auth/AuthScreen.tsx",
+    "frontend/src/features/auth/queries.ts",
+    "frontend/src/features/auth/useAuthSession.ts",
+    "frontend/src/features/chat/ChatScreen.tsx",
+    "frontend/src/features/chat/MessageBubble.tsx",
+    "frontend/src/features/chat/MessageComposer.tsx",
+    "frontend/src/features/chat/MessageList.tsx",
+    "frontend/src/features/chat/PhotoAttachButton.tsx",
+    "frontend/src/features/chat/VoiceMessageControl.tsx",
+    "frontend/src/features/chat/media.ts",
+    "frontend/src/features/chat/queries.ts",
+    "frontend/src/features/chat/useAudioRecorder.ts",
+    "frontend/src/features/inbox/InboxScreen.tsx",
+    "frontend/src/features/inbox/NewChatDialog.tsx",
+    "frontend/src/features/inbox/useConversationIndex.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

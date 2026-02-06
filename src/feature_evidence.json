@@ -1,0 +1,137 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-ultra-simple-account-creation-and-login-using-only-a-user-provided-username-no-passwords-on-signup-create-the-account-if-the-username-is-available-on-login-allow-users-to-enter-their-username-to-start-a-session",
+      "featureTitle": "Implement ultra-simple account creation and login using only a user-provided username (no passwords). On signup, create the account if the username is available; on login, allow users to enter their username to start a session.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/auth/AuthScreen.tsx",
+        "frontend/src/features/auth/queries.ts",
+        "frontend/src/features/auth/useAuthSession.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-username-based-direct-messaging-allow-a-logged-in-user-to-start-or-open-a-conversation-by-entering-another-user-s-username-then-send-and-view-messages-within-that-conversation",
+      "featureTitle": "Implement username-based direct messaging: allow a logged-in user to start or open a conversation by entering another user's username, then send and view messages within that conversation.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/chat/ChatScreen.tsx",
+        "frontend/src/features/inbox/InboxScreen.tsx",
+        "frontend/src/features/inbox/NewChatDialog.tsx",
+        "frontend/src/features/inbox/useConversationIndex.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-support-sending-text-messages-in-chats-and-persist-them-in-the-motoko-canister-so-they-are-available-after-refresh-and-re-login",
+      "featureTitle": "Support sending text messages in chats and persist them in the Motoko canister so they are available after refresh and re-login.",
+      "files": [
+        "frontend/src/features/chat/ChatScreen.tsx",
+        "frontend/src/features/chat/MessageList.tsx",
+        "frontend/src/features/chat/queries.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-photo-message-support-in-chat-users-can-select-an-image-file-upload-it-and-render-it-inline-in-the-conversation-thread",
+      "featureTitle": "Add photo message support in chat: users can select an image file, upload it, and render it inline in the conversation thread.",
+      "files": [
+        "frontend/src/features/chat/ChatScreen.tsx",
+        "frontend/src/features/chat/MessageBubble.tsx",
+        "frontend/src/features/chat/MessageList.tsx",
+        "frontend/src/features/chat/PhotoAttachButton.tsx",
+        "frontend/src/features/chat/media.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-voice-message-support-in-chat-users-can-record-audio-in-the-browser-or-upload-an-audio-file-send-it-as-a-message-and-play-it-back-in-the-conversation-thread",
+      "featureTitle": "Add voice message support in chat: users can record audio in the browser (or upload an audio file), send it as a message, and play it back in the conversation thread.",
+      "files": [
+        "frontend/src/features/chat/ChatScreen.tsx",
+        "frontend/src/features/chat/MessageBubble.tsx",
+        "frontend/src/features/chat/VoiceMessageControl.tsx",
+        "frontend/src/features/chat/media.ts",
+        "frontend/src/features/chat/useAudioRecorder.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-cohesive-hacker-themed-dark-ui-with-a-consistently-super-rounded-component-style-across-the-app-inputs-buttons-cards-modals-message-bubbles-use-english-for-all-user-facing-text",
+      "featureTitle": "Create a cohesive hacker-themed dark UI with a consistently super-rounded component style across the app (inputs, buttons, cards, modals, message bubbles). Use English for all user-facing text.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

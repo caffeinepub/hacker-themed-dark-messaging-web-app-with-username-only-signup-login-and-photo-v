@@ -1,0 +1,171 @@
+{
+  "kind": "build_request",
+  "title": "Hacker-themed dark messaging web app with username-only signup/login and photo/voice messages",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement ultra-simple account creation and login using only a user-provided username (no passwords). On signup, create the account if the username is available; on login, allow users to enter their username to start a session.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Creating account should be super easy. We just have to put a user name and account should created. Everytime login it need just user id."
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can sign up by entering only a username.",
+        "If username already exists, signup is blocked with a clear error message in English.",
+        "User can log in by entering only their username.",
+        "Logged-in state persists across page refresh (e.g., via local storage) until the user logs out.",
+        "Logout clears the local session and returns the user to the login screen."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement username-based direct messaging: allow a logged-in user to start or open a conversation by entering another user's username, then send and view messages within that conversation.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make a messaging website where I can text anyone by just putting their username."
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can open a \"New chat\" action, enter a recipient username, and create/open a conversation.",
+        "If recipient username does not exist, show an English error message and do not create a conversation.",
+        "Conversation view shows messages in chronological order with sender attribution (me vs. other).",
+        "App provides an inbox/conversation list showing existing conversations for the logged-in user."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Support sending text messages in chats and persist them in the Motoko canister so they are available after refresh and re-login.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make a messaging website where I can text anyone..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can send a text message and see it appear in the thread.",
+        "Reloading the page shows previously sent/received messages.",
+        "Messages are stored on the backend and returned via query methods for rendering."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add photo message support in chat: users can select an image file, upload it, and render it inline in the conversation thread.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "There will be send photo option... in chat inbox."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Chat composer includes a photo/image attach option.",
+        "Supported image types are validated on the client (reject unsupported files with an English error).",
+        "Uploaded images are stored and retrievable from the backend and rendered inline in the message list.",
+        "App enforces a maximum upload size and shows an English error when exceeded."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add voice message support in chat: users can record audio in the browser (or upload an audio file), send it as a message, and play it back in the conversation thread.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "...and send voice Option in chat inbox."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Chat composer includes a voice message option that allows recording from the microphone (with browser permission) and sending the recording.",
+        "Voice messages appear in the thread with an audio player UI to play/pause.",
+        "Audio uploads are validated (reject unsupported files with an English error).",
+        "App enforces a maximum audio upload size and shows an English error when exceeded."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create a cohesive hacker-themed dark UI with a consistently super-rounded component style across the app (inputs, buttons, cards, modals, message bubbles). Use English for all user-facing text.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Should be hacker theme and dark them... Make the ui super rounded"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All primary UI elements (buttons, inputs, cards, chat bubbles) use noticeably large border radii consistently.",
+        "App uses a dark theme throughout with a coherent \"hacker\" aesthetic (e.g., terminal-like typography choices, subtle grid/noise accents, neon highlights) without switching to light backgrounds.",
+        "All visible labels, errors, and helper text are in English.",
+        "UI includes clear states for loading, empty inbox, and errors."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add basic safety and integrity rules on the backend: validate usernames, prevent duplicate usernames, and ensure only the logged-in user can send messages as themselves.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "...just putting their username... account should created. Everytime login it need just user id."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend enforces unique usernames (case-insensitive or clearly defined consistent behavior).",
+        "Backend rejects invalid usernames (define and enforce a simple allowed character set and length range).",
+        "Backend message creation associates the sender with the current session identity used by the app and does not allow spoofing another sender via parameters.",
+        "Backend returns clear error variants/messages consumable by the frontend."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in the main backend file; do not introduce additional backend services.",
+    "Do not edit any frontend files under immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui; compose/reuse them instead.",
+    "No third-party authentication providers; do not add Facebook/GitHub/Auth0 login.",
+    "No real-time websockets; rely on polling/refetch via React Query where needed.",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "End-to-end encryption or cryptographic message secrecy guarantees.",
+    "Phone-number-based accounts, email accounts, password resets, or multi-factor auth.",
+    "Group chats, channels, or broadcast messaging (1:1 only unless explicitly added later).",
+    "Message reactions, read receipts, typing indicators, online presence, or push notifications.",
+    "External file storage/CDN; keep media handling within the app/canister constraints."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Dark hacker background pattern with subtle grid/noise and neon accents (hacker-bg.dim_1920x1080.png)",
+      "Minimal rounded app logo mark in neon-green on dark (logo-mark.dim_512x512.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}
